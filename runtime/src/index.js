@@ -485,6 +485,8 @@ export default {
     if (url.pathname === '/__hostlesswp/health') {
       return Response.json({ ok: true, version: manifest.hostlesswp, wordpress: manifest.wordpress, plugins: manifest.plugins.length, booted: !!booted });
     }
+    // Code bundles: only the Worker itself reads them (run_worker_first in lib/cloudflare.mjs).
+    if (url.pathname.startsWith('/__hostlesswp/')) return new Response('Not found', { status: 404 });
     // Uploads are not static assets (they live in the bucket); serve them without starting PHP.
     if (url.pathname.startsWith(UPLOADS_URL)) {
       try {

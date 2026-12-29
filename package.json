@@ -1,6 +1,6 @@
 {
   "name": "hostlesswp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "packageManager": "pnpm@11.18.0",
   "description": "Move a running WordPress site onto Cloudflare Workers with one command: PHP compiled to WebAssembly, your existing MySQL behind Hyperdrive.",
   "keywords": [
